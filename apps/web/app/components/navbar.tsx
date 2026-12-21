@@ -62,6 +62,10 @@ export default function Navbar() {
               About
             </a>
 
+            <a href="/franky" className="transition hover:text-gray-400">
+              Franky
+            </a>
+
             <a href="/contact" className="transition hover:text-gray-400">
               Contact
             </a>
@@ -134,6 +138,14 @@ export default function Navbar() {
                 className="border-b border-white/10 py-4 text-sm uppercase tracking-widest transition hover:text-gray-400"
               >
                 About
+              </a>
+
+              <a
+                href="/franky"
+                onClick={closeMenu}
+                className="border-b border-white/10 py-4 text-sm uppercase tracking-widest transition hover:text-gray-400"
+              >
+                Franky
               </a>
 
               <a
