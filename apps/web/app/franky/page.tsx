@@ -10,6 +10,12 @@ export const metadata: Metadata = {
 // Har update: date, title, description. Bas itna hi badalna hai.
 const updates = [
   {
+    date: "23 December 2026",
+    title: "International Push Begins — EPIC, MUBI and the Wildlife Archive",
+    description:
+      "EPIC responded to The Unbeatable Castle with worldwide non-exclusive terms for review; both documentaries were submitted to the MUBI film database; and the wildlife archive on frankyshots.com started growing, with the Sloth Bear added to Animals and Birds, Snakes, Fish and Insects collections being prepared from field photographs.",
+  },
+  {
     date: "21 December 2026",
     title: "Festival Submissions & Documentary Pitching Begin",
     description:
