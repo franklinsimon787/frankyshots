@@ -5,32 +5,20 @@
     "entertainment",
     "nature"
   ],
-  "description": "Wildlife \u2022 Conservation \u2022 Documentary \u2014 Stories from the wild, captured through photography, filmmaking and field documentation.",
+  "description": "Wildlife • Conservation • Documentary — Stories from the wild, captured through photography, filmmaking and field documentation.",
   "display": "standalone",
   "icons": [
-    {
-      "src": "/images/icon-192.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "/images/icon-512.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "/images/icon-maskable-512.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
-    },
     {
       "src": "/images/logo.png",
       "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/images/logo.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "id": "/",

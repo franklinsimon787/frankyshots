@@ -16,9 +16,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/images/icon-192.svg", sizes: "192x192", type: "image/svg+xml" },
+      { url: "/images/logo.png", sizes: "1254x1254", type: "image/png" },
     ],
-    apple: "/images/apple-touch-icon.svg",
+    apple: [
+      { url: "/images/logo.png", sizes: "1254x1254", type: "image/png" },
+    ],
   },
 };
 
