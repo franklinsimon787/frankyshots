@@ -14,8 +14,11 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   icons: {
-    icon: "/images/logo.png",
-    apple: "/images/logo.png",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/images/icon-192.svg", sizes: "192x192", type: "image/svg+xml" },
+    ],
+    apple: "/images/apple-touch-icon.svg",
   },
 };
 

@@ -1,1 +1,44 @@
-{"background_color":"#000000","categories":["photography","entertainment","nature"],"description":"Wildlife • Conservation • Documentary — Stories from the wild, captured through photography, filmmaking and field documentation.","display":"standalone","icons":[{"purpose":"any","sizes":"1254x1254","src":"/images/logo.png","type":"image/png"}],"id":"/","lang":"en","name":"Frankyshots","orientation":"portrait","scope":"/","short_name":"Frankyshots","start_url":"/","theme_color":"#000000"}
+{
+  "background_color": "#000000",
+  "categories": [
+    "photography",
+    "entertainment",
+    "nature"
+  ],
+  "description": "Wildlife \u2022 Conservation \u2022 Documentary \u2014 Stories from the wild, captured through photography, filmmaking and field documentation.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "/images/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/icon-maskable-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/images/logo.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "/",
+  "lang": "en",
+  "name": "Frankyshots",
+  "orientation": "portrait",
+  "scope": "/",
+  "short_name": "Frankyshots",
+  "start_url": "/",
+  "theme_color": "#000000"
+}
