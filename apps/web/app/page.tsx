@@ -722,9 +722,11 @@ export default function Home() {
 
           <div>
 
-            <div className="font-bold tracking-widest">
-              FRANKYSHOTS
-            </div>
+            <img
+              src="/images/logo-navbar.svg"
+              alt="Frankyshots"
+              className="h-14 w-auto object-contain"
+            />
 
             <p className="mt-2 text-sm text-gray-500">
               Wildlife • Conservation • Documentary
