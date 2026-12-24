@@ -23,9 +23,9 @@ export default function Navbar() {
   className="flex items-center"
 >
   <img
-    src="/images/logo.png"
+    src="/images/logo-navbar.svg"
     alt="Frankyshots"
-    className="h-12 w-auto object-contain"
+    className="h-11 w-auto object-contain sm:h-12"
   />
 </a>
 
