@@ -52,6 +52,13 @@ const sections: Section[] = [
     href: "/admin/pages",
     status: "Active",
   },
+  {
+    title: "AI Assistant",
+    description:
+      "Private chat, article/caption/pitch drafts with approval, and task list. Nothing publishes without your yes.",
+    href: "/admin/ai",
+    status: "Active",
+  },
 ];
 
 export default function Home() {

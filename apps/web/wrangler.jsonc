@@ -37,5 +37,12 @@
         "binding": "FRANKYSHOTS_MEDIA",
         "bucket_name": "frankyshots-media"
     }
-]
+],
+	"ai": {
+		"binding": "AI"
+	},
+	"vars": {
+		"AI_ENABLED": "true",
+		"AI_DAILY_CAP": "20"
+	}
 }

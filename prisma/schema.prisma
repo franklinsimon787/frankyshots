@@ -119,3 +119,36 @@ model Page {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
+// Site AI Phase 1 — private admin assistant.
+// Timestamps ISO string hain kyunki code raw D1 se likhta hai.
+model AiTask {
+  id         String  @id
+  title      String
+  reminderAt String?
+  done       Boolean @default(false)
+  createdAt  String
+  updatedAt  String
+}
+
+model AiDraft {
+  id        String @id
+  type      String
+  topic     String
+  content   String
+  status    String @default("pending")
+  createdAt String
+  updatedAt String
+}
+
+model AiMemory {
+  id        String @id
+  note      String
+  createdAt String
+  updatedAt String
+}
+
+model AiUsage {
+  day       String @id
+  calls     Int    @default(0)
+  updatedAt String
+}
