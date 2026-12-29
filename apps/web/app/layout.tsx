@@ -6,8 +6,11 @@ import InstallPrompt from "./components/install-prompt";
 
 export const metadata: Metadata = {
   title: "Frankyshots",
-  description: "Wildlife • Conservation • Documentary",
+  description: "Wildlife \u2022 Conservation \u2022 Documentary",
   manifest: "/manifest.webmanifest",
+  verification: {
+    google: "VuVywY5x9TErK1yVzfnxFyOzLEgiDyUusCvkED1ah1k",
+  },
   appleWebApp: {
     capable: true,
     title: "Frankyshots",
