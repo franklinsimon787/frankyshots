@@ -47,6 +47,9 @@ const categories = [
 
 export default function Wildlife() {
   const [wildlife, setWildlife] = useState<Species[]>([]);
+  const [allSpecies, setAllSpecies] = useState<Species[]>([]);
+  const [query, setQuery] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -62,6 +65,8 @@ export default function Wildlife() {
       }
 
       const data: Species[] = await response.json();
+
+      setAllSpecies(data);
 
       // Database se aaye records ko randomly shuffle karo
       const shuffled = [...data].sort(() => Math.random() - 0.5);
@@ -79,8 +84,25 @@ export default function Wildlife() {
   }
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    if (q) setQuery(q);
     loadRandomSpecies();
   }, []);
+
+  const searchText = query.trim().toLowerCase();
+  const isSearching = searchText.length > 0 || categoryFilter !== "All";
+  const searchResults = allSpecies.filter((item) => {
+    const matchesCategory =
+      categoryFilter === "All" || item.category === categoryFilter;
+    const matchesQuery =
+      !searchText ||
+      item.name.toLowerCase().includes(searchText) ||
+      item.summary.toLowerCase().includes(searchText) ||
+      item.category.toLowerCase().includes(searchText) ||
+      item.location.toLowerCase().includes(searchText);
+    return matchesCategory && matchesQuery;
+  });
 
   return (
     <main className="min-h-screen bg-black text-white">
@@ -130,6 +152,117 @@ export default function Wildlife() {
 
       </section>
 
+
+
+      {/* SEARCH */}
+      <section id="search" className="border-b border-white/10 px-6 py-14 md:px-10">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs uppercase tracking-[0.4em] text-gray-500">
+            Species Search
+          </p>
+          <h2 className="mt-4 text-3xl font-bold md:text-4xl">
+            Search Wildlife
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-500">
+            Species ka naam likho — jaise pitta, peacock ya snake — aur
+            seedha uska page kholo.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search species... e.g. Indian Pitta"
+              aria-label="Search wildlife species"
+              className="w-full flex-1 border border-white/20 bg-neutral-950 px-5 py-4 text-base text-white placeholder:text-gray-500 outline-none transition focus:border-white/60"
+            />
+            <select
+              value={categoryFilter}
+              onChange={(event) => setCategoryFilter(event.target.value)}
+              aria-label="Filter by category"
+              className="w-full border border-white/20 bg-neutral-950 px-5 py-4 text-base text-white outline-none transition focus:border-white/60 sm:w-52"
+            >
+              <option value="All">All Categories</option>
+              {categories.map((category) => (
+                <option key={category.name} value={category.name}>
+                  {category.name}
+                </option>
+              ))}
+            </select>
+            {isSearching && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setCategoryFilter("All");
+                }}
+                className="border border-white/20 px-5 py-4 text-sm uppercase tracking-widest transition hover:bg-white hover:text-black"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+
+          {loading && (
+            <p className="mt-6 text-sm text-gray-500">
+              Loading wildlife archive...
+            </p>
+          )}
+
+          {!loading && !error && isSearching && (
+            <p className="mt-6 text-sm text-gray-400">
+              {searchResults.length}{" "}
+              {searchResults.length === 1 ? "species" : "species"} mili
+              {query.trim() ? ` “${query.trim()}” ke liye` : ""}
+              {categoryFilter !== "All" ? ` ${categoryFilter} mein` : ""}.
+            </p>
+          )}
+
+          {!loading && !error && isSearching && searchResults.length > 0 && (
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {searchResults.map((item) => (
+                <a
+                  key={item.id}
+                  href={`/wildlife/category/${item.slug}`}
+                  className="group relative block overflow-hidden bg-neutral-950"
+                >
+                  <img
+                    src={item.featuredImage}
+                    alt={item.name}
+                    loading="lazy"
+                    className="h-[300px] w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                    <p className="text-xs uppercase tracking-[0.3em] text-gray-300">
+                      {item.category}
+                    </p>
+                    <h3 className="mt-2 text-2xl font-semibold">
+                      {item.name}
+                    </h3>
+                    <p className="mt-2 text-sm text-gray-400">
+                      {item.location}
+                    </p>
+                    <div className="mt-3 text-sm text-white/70">
+                      View species →
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          )}
+
+          {!loading && !error && isSearching && searchResults.length === 0 && (
+            <div className="mt-8 border border-white/10 bg-neutral-950 p-8">
+              <p className="text-gray-400">
+                Koi species nahi mili. Naam ki spelling check karke dobara
+                try karo.
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* CATEGORIES */}
       <section className="px-6 py-20 md:px-10">
