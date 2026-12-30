@@ -8,8 +8,14 @@ export type AiEnv = {
   AI?: {
     run: (
       model: string,
-      input: { messages: { role: string; content: string }[] }
-    ) => Promise<{ response?: string }>;
+      input: {
+        messages: { role: string; content: string }[];
+        chat_template_kwargs?: { enable_thinking: boolean };
+      }
+    ) => Promise<{
+      response?: string;
+      choices?: { message?: { content?: string } }[];
+    }>;
   };
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
