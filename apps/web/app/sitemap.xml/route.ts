@@ -11,6 +11,8 @@ const STATIC_PATHS = [
   "/about",
   "/contact",
   "/documentaries",
+  "/documentaries/eyes-in-the-wild",
+  "/documentaries/the-unbeatable-castle-asirgarh",
   "/photography",
   "/projects",
   "/knowledge",
@@ -92,8 +94,14 @@ export async function GET() {
       select: { id: true, updatedAt: true },
       orderBy: { createdAt: "desc" },
     });
+    // Dono film ke naam wale page STATIC_PATHS mein hain; unke purane
+    // ID wale URL sitemap mein dobara nahi aane chahiye.
+    const filmProjectIds = new Set([
+      "cmvfajda50000psp7al6d8f9c",
+      "cmvfamdxd0000psp7k2qbm95w",
+    ]);
     for (const item of projects) {
-      if (item.id) {
+      if (item.id && !filmProjectIds.has(item.id)) {
         entries.push({
           path: `/projects/${encodeURIComponent(item.id)}`,
           lastModified: item.updatedAt,

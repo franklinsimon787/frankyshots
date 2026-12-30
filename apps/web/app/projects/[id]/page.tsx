@@ -1,5 +1,12 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { prisma } from "../../lib/prisma";
+
+// Dono film ke purane ID wale URL ab naam wale page par jate hain,
+// taaki Google/AI film ka naam padh sake aur purane link bhi na tootein.
+const FILM_REDIRECTS: Record<string, string> = {
+  cmvfajda50000psp7al6d8f9c: "/documentaries/eyes-in-the-wild",
+  cmvfamdxd0000psp7k2qbm95w: "/documentaries/the-unbeatable-castle-asirgarh",
+};
 
 type PageProps = {
   params: Promise<{
@@ -11,6 +18,10 @@ export default async function ProjectDetailPage({
   params,
 }: PageProps) {
   const { id } = await params;
+
+  if (FILM_REDIRECTS[id]) {
+    permanentRedirect(FILM_REDIRECTS[id]);
+  }
 
   const project = await prisma.project.findUnique({
     where: {
