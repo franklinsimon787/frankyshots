@@ -70,6 +70,16 @@ export default function Navbar() {
               Contact
             </a>
 
+            <form action="/wildlife" method="get" className="flex">
+              <input
+                type="search"
+                name="q"
+                placeholder="Search species"
+                aria-label="Search wildlife species"
+                className="w-36 border border-white/20 bg-neutral-950 px-3 py-2 text-sm text-white placeholder:text-gray-500 outline-none transition focus:w-48 focus:border-white/60"
+              />
+            </form>
+
           </nav>
 
           {/* MOBILE MENU BUTTON */}
@@ -155,6 +165,16 @@ export default function Navbar() {
               >
                 Contact
               </a>
+
+              <form action="/wildlife" method="get" className="py-4">
+                <input
+                  type="search"
+                  name="q"
+                  placeholder="Search species... e.g. pitta"
+                  aria-label="Search wildlife species"
+                  className="w-full border border-white/20 bg-neutral-950 px-4 py-3 text-base text-white placeholder:text-gray-500 outline-none focus:border-white/60"
+                />
+              </form>
 
             </div>
 
