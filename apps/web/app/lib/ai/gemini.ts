@@ -10,7 +10,7 @@ export function geminiConfigured(): boolean {
 export async function askGemini(userText: string): Promise<string> {
   const key = aiEnv().GEMINI_API_KEY;
   if (!key) throw new Error("GEMINI_API_KEY set nahi hai");
-  const model = aiEnv().GEMINI_MODEL || "gemini-2.5-flash";
+  const model = aiEnv().GEMINI_MODEL || "gemini-3.5-flash-lite";
 
   const response = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -23,7 +23,7 @@ export async function askGemini(userText: string): Promise<string> {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents: [{ role: "user", parts: [{ text: userText }] }],
-        generationConfig: { maxOutputTokens: 1200, temperature: 0.7 },
+        generationConfig: { maxOutputTokens: 1200 },
       }),
     }
   );
