@@ -16,6 +16,7 @@ const STATIC_PATHS = [
   "/photography",
   "/projects",
   "/knowledge",
+  "/articles/wildlife-photographer-burhanpur",
   "/wildlife",
   "/wildlife/animals",
   "/wildlife/birds",
